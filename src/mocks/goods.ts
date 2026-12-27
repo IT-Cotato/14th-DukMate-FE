@@ -34,6 +34,9 @@ export const mockCollection: CollectionItem[] = [
   { id: 1, name: '포토카드 세트', category: 'PHOTOCARD', imageUrls: [], purchasedDate: '2026-12-03', price: 48000, satisfaction: 'SATISFIED', memo: '하린 카드가 나왔다', source: 'WORLDCUP', favoriteId: 1 },
   { id: 2, name: '인형 키링', category: 'KEYRING', imageUrls: [], purchasedDate: '2026-11-21', price: 35000, satisfaction: 'REGRET', memo: null, source: 'WISH', favoriteId: 1 },
   { id: 3, name: '미니 앨범', category: 'ALBUM', imageUrls: [], purchasedDate: '2026-11-06', price: 42000, satisfaction: 'SATISFIED', memo: null, source: 'FRIEND_VOTE', favoriteId: 1 },
+  { id: 6, name: '아크릴 키링', category: 'KEYRING', imageUrls: [], purchasedDate: '2026-10-28', price: 12000, satisfaction: 'NORMAL', memo: null, source: 'WISH', favoriteId: 1 },
+  { id: 7, name: '포토카드 2차', category: 'PHOTOCARD', imageUrls: [], purchasedDate: '2026-10-17', price: 9000, satisfaction: 'SATISFIED', memo: null, source: 'WISH', favoriteId: 1 },
+  { id: 8, name: '포토카드 1차', category: 'PHOTOCARD', imageUrls: [], purchasedDate: '2026-10-10', price: 12000, satisfaction: 'SATISFIED', memo: null, source: 'WISH', favoriteId: 1 },
   { id: 4, name: '콘서트 MD 티셔츠', category: 'CLOTHES', imageUrls: [], purchasedDate: '2024-08', price: null, satisfaction: null, memo: null, source: 'MANUAL', favoriteId: 1 },
   { id: 5, name: '탐정단 배지', category: 'ETC', imageUrls: [], purchasedDate: null, price: null, satisfaction: 'NORMAL', memo: null, source: 'MANUAL', favoriteId: 2 },
 ];
@@ -57,4 +60,12 @@ export const mockFriendVote: FriendVote = {
     { id: 2, nickname: '신영', message: '응원봉은 콘서트 잡히면 그때 사!', votedWishId: 2 },
     { id: 3, nickname: null, message: '포카 세트 무조건!', votedWishId: 2 },
   ],
+};
+
+/** 공유는 했지만 아직 아무도 투표하지 않은 상태 */
+export const mockFriendVoteWithoutVotes: FriendVote = {
+  ...mockFriendVote,
+  participantCount: 0,
+  options: mockFriendVote.options.map((option) => ({ ...option, voteCount: 0 })),
+  comments: [],
 };

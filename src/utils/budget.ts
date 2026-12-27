@@ -28,8 +28,12 @@ export interface BudgetSummary {
 
 function getUsageRate(used: number, budget: number): number {
   // 예산은 0원도 입력할 수 있어서 0으로 나누지 않게 합니다.
-  if (budget === 0) return used > 0 ? 100 : 0;
-  return Math.round((used / budget) * 100);
+  if (budget === 0) return used > 0 ? 101 : 0;
+  const rate = Math.round((used / budget) * 100);
+  // 100%는 딱 맞게 썼을 때만 나오게 합니다. 반올림 때문에 남았거나 넘긴 것이 100%로 보이지 않습니다.
+  if (used < budget) return Math.min(rate, 99);
+  if (used > budget) return Math.max(rate, 101);
+  return rate;
 }
 
 function getStatus(budget: number, used: number, planned: number): BudgetStatus {

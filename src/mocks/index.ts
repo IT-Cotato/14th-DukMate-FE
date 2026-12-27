@@ -1,3 +1,6 @@
+import type { FriendVote } from '@/types/friend-vote';
+import { getMonth } from '@/utils/date';
+
 import {
   mockCollection,
   mockFavoriteOptions,
@@ -6,6 +9,7 @@ import {
   mockWishes,
 } from './goods';
 import {
+  MOCK_TODAY,
   mockBudgets,
   mockEvents,
   mockConcertSearchResults,
@@ -17,6 +21,7 @@ import { mockMonthlyReports } from './monthly-report';
 import { mockRecognizedExpenses } from './recognized-expense';
 import { mockUser } from './user';
 
+export { mockFriendVoteWithoutVotes } from './goods';
 export { MOCK_TODAY } from './ledger';
 
 /** 기록이 있는 사용자 */
@@ -32,7 +37,8 @@ export const mockData = {
   favorites: mockFavorites,
   wishes: mockWishes,
   collection: mockCollection,
-  friendVote: mockFriendVote,
+  /** 친구에게 공유한 적이 없으면 null */
+  friendVote: mockFriendVote as FriendVote | null,
   recognizedExpenses: mockRecognizedExpenses,
   monthlyReports: mockMonthlyReports,
 };
@@ -40,7 +46,7 @@ export const mockData = {
 /** 온보딩만 끝내고 기록이 하나도 없는 사용자. 빈 화면을 확인할 때 mockData 대신 씁니다. */
 export const emptyMockData: typeof mockData = {
   user: mockUser,
-  budgets: [mockBudgets[1]],
+  budgets: mockBudgets.filter(({ month }) => month === getMonth(MOCK_TODAY)),
   expenses: [],
   plannedExpenses: [],
   events: [],
@@ -50,12 +56,7 @@ export const emptyMockData: typeof mockData = {
   favorites: [],
   wishes: [],
   collection: [],
-  friendVote: {
-    ...mockFriendVote,
-    participantCount: 0,
-    options: mockFriendVote.options.map((option) => ({ ...option, voteCount: 0 })),
-    comments: [],
-  },
+  friendVote: null,
   recognizedExpenses: [],
   monthlyReports: [],
 };

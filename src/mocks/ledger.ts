@@ -12,6 +12,13 @@ export const MOCK_TODAY = '2026-12-10';
 
 export const mockBudgets: Budget[] = [
   {
+    month: '2026-10',
+    total: 800000,
+    living: 500000,
+    fandom: 300000,
+    carriedOver: { living: 0, fandom: 0 },
+  },
+  {
     month: '2026-11',
     total: 800000,
     living: 500000,
@@ -29,6 +36,13 @@ export const mockBudgets: Budget[] = [
 
 // prettier-ignore
 export const mockExpenses: Expense[] = [
+  // 10월: 생활비 62,000원 + 덕질비 93,000원
+  { id: 14, date: '2026-10-05', name: '별빛소녀 가을 콘서트 티켓', type: 'FANDOM', category: 'TICKET', amount: 60000, paymentMethod: null },
+  { id: 15, date: '2026-10-08', name: '김치찌개', type: 'LIVING', category: 'FOOD', amount: 7000, paymentMethod: 'CARD' },
+  { id: 16, date: '2026-10-10', name: '포토카드 1차', type: 'FANDOM', category: 'GOODS', amount: 12000, paymentMethod: null },
+  { id: 17, date: '2026-10-17', name: '포토카드 2차', type: 'FANDOM', category: 'GOODS', amount: 9000, paymentMethod: null },
+  { id: 18, date: '2026-10-25', name: '통신비', type: 'LIVING', category: 'SUBSCRIPTION', amount: 55000, paymentMethod: 'CARD' },
+  { id: 19, date: '2026-10-28', name: '아크릴 키링', type: 'FANDOM', category: 'GOODS', amount: 12000, paymentMethod: null },
   // 11월: 생활비 64,000원 + 덕질비 82,000원
   { id: 1, date: '2026-11-06', name: '미니 앨범', type: 'FANDOM', category: 'ALBUM', amount: 42000, paymentMethod: 'CARD' },
   { id: 2, date: '2026-11-11', name: '분식', type: 'LIVING', category: 'FOOD', amount: 9000, paymentMethod: 'CASH' },
@@ -69,6 +83,16 @@ export const mockEvents: FanEvent[] = [
       { date: '2027-01-23', ticketCount: 1 },
       { date: '2027-01-24', ticketCount: 1 },
     ],
+  },
+  {
+    id: 4,
+    kind: 'CONCERT',
+    name: '별빛소녀 가을 콘서트',
+    place: '블루스퀘어',
+    posterUrl: null,
+    seat: '지정석',
+    ticketPrice: 60000,
+    viewings: [{ date: '2026-10-24', ticketCount: 1 }],
   },
   { id: 3, kind: 'OFFLINE', name: '별빛소녀 팬 사인회' },
 ];
