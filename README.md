@@ -69,6 +69,7 @@ src/
 ├── theme/              # 디자인 토큰: 컬러 · 타이포그래피 · 간격
 ├── stores/             # Zustand 전역 상태 (예: 생활비/덕질비 토글)
 ├── api/                # API 클라이언트, TanStack Query 설정
+├── mocks/              # 서버 연결 전까지 쓰는 목 데이터 (기록 있음 mockData · 없음 emptyMockData)
 ├── types/              # 여러 기능에서 쓰는 공통 타입
 └── utils/              # 금액 포맷, 월 단위(1일~말일) 날짜 계산 등 순수 함수
 ```
